@@ -1,0 +1,23 @@
+description: Ctrl-wheel zoom at the normal scroll ratio, with left and right navigation bindings
+compatible: "zmk,input-processor-slow-zoom"
+
+properties:
+  "#input-processor-cells":
+    type: int
+    const: 0
+  track-remainders:
+    type: boolean
+  layer:
+    type: int
+    required: true
+  bindings:
+    type: phandle-array
+    required: true
+    description: Left and right navigation behaviors, in that order
+  scroll-reference:
+    type: phandle
+    required: true
+    description: Layer 3 scroll processor supplying the runtime ratio and Y inversion
+  ctrl-settle-ms:
+    type: int
+    default: 40
